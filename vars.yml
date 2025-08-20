@@ -1,0 +1,6 @@
+nginx_port: 80
+web_packages:
+  - nginx
+  - curl
+  - git
+custom_message: "Hello from Ansible Mini Project!"

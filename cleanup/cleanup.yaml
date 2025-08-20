@@ -1,0 +1,28 @@
+---
+- name: Cleanup Nginx and project setup
+  hosts: webservers
+  become: yes
+  tasks:
+    - name: Stop Nginx service
+      service:
+        name: nginx
+        state: stopped
+      ignore_errors: yes
+
+    - name: Uninstall Nginx
+      package:
+        name: nginx
+        state: absent
+
+    - name: Remove extra packages
+      package:
+        name: "{{ item }}"
+        state: absent
+      loop:
+        - curl
+        - git
+
+    - name: Remove custom index.html
+      file:
+        path: /var/www/html/index.html
+        state: absent
